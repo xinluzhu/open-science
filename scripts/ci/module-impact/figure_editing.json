@@ -1,0 +1,47 @@
+{
+  "ownerPaths": [
+    "resources/veusz-engine/LICENSE",
+    "resources/veusz-engine/README.md",
+    "resources/veusz-engine/tests/test_engine.py",
+    "resources/veusz-engine/veusz_engine.py",
+    "src/main/figure-edit/agent-handler.test.ts",
+    "src/main/figure-edit/agent-handler.ts",
+    "src/main/figure-edit/agent-tools.ts",
+    "src/main/figure-edit/application-commands.test.ts",
+    "src/main/figure-edit/application-commands.ts",
+    "src/main/figure-edit/documents.test.ts",
+    "src/main/figure-edit/documents.ts",
+    "src/main/figure-edit/engine-process.test.ts",
+    "src/main/figure-edit/engine-process.ts",
+    "src/main/figure-edit/engine-results.ts",
+    "src/main/figure-edit/engine-runtime.test.ts",
+    "src/main/figure-edit/engine-runtime.ts",
+    "src/main/figure-edit/engine.integration.test.ts",
+    "src/main/figure-edit/fake-engine.test-support.ts",
+    "src/main/figure-edit/mcp-server.test.ts",
+    "src/main/figure-edit/mcp-server.ts",
+    "src/shared/figure-edit/index.ts",
+    "src/shared/figure-edit/operations.test.ts",
+    "src/shared/figure-edit/operations.ts",
+    "src/shared/figure-edit/session.ts",
+    "src/shared/figure-edit/view.ts"
+  ],
+  "interfacePaths": ["src/shared/figure-edit/index.ts"],
+  "testFiles": {
+    "owner": [
+      "src/main/figure-edit/agent-handler.test.ts",
+      "src/main/figure-edit/application-commands.test.ts",
+      "src/main/figure-edit/documents.test.ts",
+      "src/main/figure-edit/engine-process.test.ts",
+      "src/main/figure-edit/engine-runtime.test.ts",
+      "src/main/figure-edit/mcp-server.test.ts",
+      "src/shared/figure-edit/operations.test.ts",
+      "src/main/figure-edit/engine.integration.test.ts"
+    ],
+    "contract": [],
+    "consumer": []
+  },
+  "consumerModules": [],
+  "capabilityOverlays": [],
+  "fallbackCapability": "main_runtime"
+}
