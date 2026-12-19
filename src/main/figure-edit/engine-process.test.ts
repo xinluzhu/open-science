@@ -42,7 +42,7 @@ const fakeEngine = (): FakeEngine => {
       emitter.emit('exit', null, 'SIGTERM')
       return true
     },
-    once: (event: string, listener: (...args: never[]) => void) => emitter.once(event, listener)
+    once: (event: string, listener: (...args: unknown[]) => void) => emitter.once(event, listener)
   } as unknown as FigureEngineChild
   return {
     child,

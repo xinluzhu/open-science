@@ -59,6 +59,17 @@ import type {
 } from '../pptx-draft'
 import type { ManagedFileIdentity } from '../managed-file-versions'
 import type {
+  FigureEditApplyRequest,
+  FigureEditChangedEvent,
+  FigureEditInspectRequest,
+  FigureEditInspectResult,
+  FigureEditOpenRequest,
+  FigureEditRenderRequest,
+  FigureEditResult,
+  FigureEditSaveRequest,
+  FigureEditView
+} from '../figure-edit'
+import type {
   OfficePreviewAttachResult,
   OfficePreviewOpenRequest,
   OfficePreviewOpenResult,
@@ -160,6 +171,31 @@ export const pptxDraftContracts = {
     'pptx-draft',
     ['pptx-draft:reject', ELECTRON]
   )
+} as const
+
+export const figureEditContracts = {
+  'figureEdit.apply': callable<
+    (request: FigureEditApplyRequest) => Promise<FigureEditResult<FigureEditView>>
+  >()('figure-edit', ['figure-edit:apply', ELECTRON]),
+  'figureEdit.close': callable<(figureId: string) => Promise<void>>()('figure-edit', [
+    'figure-edit:close',
+    ELECTRON
+  ]),
+  'figureEdit.inspect': callable<
+    (request: FigureEditInspectRequest) => Promise<FigureEditResult<FigureEditInspectResult>>
+  >()('figure-edit', ['figure-edit:inspect', ELECTRON]),
+  'figureEdit.onChanged': callable<
+    (listener: AcpListener<FigureEditChangedEvent>) => RemoveListener
+  >()('figure-edit', ['figure-edit:changed', EVENT]),
+  'figureEdit.open': callable<
+    (request: FigureEditOpenRequest) => Promise<FigureEditResult<FigureEditView>>
+  >()('figure-edit', ['figure-edit:open', ELECTRON]),
+  'figureEdit.render': callable<
+    (request: FigureEditRenderRequest) => Promise<FigureEditResult<FigureEditView>>
+  >()('figure-edit', ['figure-edit:render', ELECTRON]),
+  'figureEdit.save': callable<
+    (request: FigureEditSaveRequest) => Promise<FigureEditResult<SaveTextEditResult>>
+  >()('figure-edit', ['figure-edit:save', ELECTRON])
 } as const
 
 export const previewDeleteContracts = {

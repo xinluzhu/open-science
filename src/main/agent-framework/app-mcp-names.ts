@@ -108,6 +108,11 @@ const APP_MCP_SERVERS: readonly AppMcpServerDefinition[] = [
     tools: ['read_pptx_outline', 'propose_pptx_operations']
   },
   {
+    canonicalName: 'open-science-figure',
+    openCodeName: 'open_science_figure',
+    tools: ['read_figure', 'read_figure_settings', 'apply_figure_operations', 'snapshot_figure']
+  },
+  {
     canonicalName: 'open-science-host-message',
     openCodeName: 'open_science_host_message',
     tools: ['send_message'],

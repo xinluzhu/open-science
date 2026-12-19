@@ -42,6 +42,7 @@ import type { NotebookMcpEnvironment } from '../notebook/mcp-server'
 import type { LiteratureLibraryMcpHandler } from '../literature/library-mcp-server'
 import type { LiteratureMcpHandler } from '../literature/mcp-server'
 import type { PptxMcpHandler } from '../pptx-edit/mcp-server'
+import type { FigureMcpHandler } from '../figure-edit/mcp-server'
 import type { SkillImportMcpEnvironment } from '../skills/mcp-server'
 import type { PlanMcpEnvironment } from '../session-plan/plan-mcp-server'
 import type { HostMessageMcpHandler } from '../side-chat/host-message-mcp-server'
@@ -77,6 +78,7 @@ const SERVER_KINDS = [
   'library',
   'literature',
   'pptx',
+  'figure',
   'web'
 ] as const
 type ServerKind = (typeof SERVER_KINDS)[number]
@@ -117,6 +119,7 @@ type SessionEntry = {
   web?: { handler: WebMcpHandler; token: string }
   literature?: { handler: LiteratureMcpHandler; token: symbol }
   pptx?: { handler: PptxMcpHandler; token: symbol }
+  figure?: { handler: FigureMcpHandler; token: symbol }
 }
 
 const RECEIPT_AUTHORITY_KEYS = {
@@ -131,6 +134,7 @@ const RECEIPT_AUTHORITY_KEYS = {
   library: 'library',
   literature: 'literature',
   pptx: 'pptx',
+  figure: 'figure',
   web: 'web'
 } as const
 const receiptAuthority = (entry: SessionEntry | undefined, kind: ServerKind): unknown =>
@@ -597,6 +601,17 @@ class AgentMcpHttpHost {
     }
   }
 
+  registerFigure(routingId: string, handler: FigureMcpHandler): () => void {
+    const entry = this.sessions.get(routingId) ?? {}
+    const token = Symbol('figure')
+    entry.figure = { handler, token }
+    this.sessions.set(routingId, entry)
+    return () => {
+      const current = this.sessions.get(routingId)
+      if (current?.figure?.token === token) delete current.figure
+    }
+  }
+
   registerLiteratureLibrary(routingId: string, handler: LiteratureLibraryMcpHandler): () => void {
     this.cancelToolRoute('library', routingId)
     const entry = this.sessions.get(routingId) ?? {}
@@ -754,6 +769,11 @@ class AgentMcpHttpHost {
       if (!entry.pptx) return undefined
       const { createPptxMcpServer } = await import('../pptx-edit/mcp-server')
       return createPptxMcpServer(entry.pptx.handler)
+    }
+    if (kind === 'figure') {
+      if (!entry.figure) return undefined
+      const { createFigureMcpServer } = await import('../figure-edit/mcp-server')
+      return createFigureMcpServer(entry.figure.handler)
     }
 
     if (kind === 'library') {

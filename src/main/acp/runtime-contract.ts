@@ -201,6 +201,9 @@ export type AcpRuntimeOptions = {
   pptx?: Readonly<{
     agent: import('../pptx-edit/agent-handler').PptxAgentHandler
   }>
+  figure?: Readonly<{
+    agent: import('../figure-edit/agent-handler').FigureAgentHandler
+  }>
   literatureLibrary?: Readonly<{
     acquirePdf?: (request: {
       candidate: LiteratureLibraryDiscovery

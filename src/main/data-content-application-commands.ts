@@ -50,6 +50,7 @@ import {
 } from '../shared/use-cases'
 import type { OfficePreviewCommands } from './office-preview/application-commands'
 import type { PptxEditCommands } from './pptx-edit/application-commands'
+import type { FigureEditCommands } from './figure-edit/application-commands'
 import type { PptxDraftCommands } from './pptx-edit/draft-commands'
 import type { FileSaveCommands } from './file-save'
 import type { ArtifactReproducibilityCommands } from './artifacts/artifact-reproducibility-commands'
@@ -284,6 +285,7 @@ type DataContentApplicationCommandDependencies = Readonly<{
   }
   officePreviewCommands: OfficePreviewCommands
   pptxEditCommands: PptxEditCommands
+  figureEditCommands: FigureEditCommands
   pptxDraftCommands: PptxDraftCommands
   fileSaveCommands: FileSaveCommands
   reproducibility: ArtifactReproducibilityCommands
@@ -391,6 +393,12 @@ const dataContentApplicationCommands = Object.freeze({
   pptxDraftGet: invocationCommandFor<PptxDraftCommands>()('pptx-draft:get', 'get'),
   pptxDraftAccept: invocationCommandFor<PptxDraftCommands>()('pptx-draft:accept', 'accept'),
   pptxDraftReject: invocationCommandFor<PptxDraftCommands>()('pptx-draft:reject', 'reject'),
+  figureEditOpen: invocationCommandFor<FigureEditCommands>()('figure-edit:open', 'open'),
+  figureEditApply: invocationCommandFor<FigureEditCommands>()('figure-edit:apply', 'apply'),
+  figureEditRender: invocationCommandFor<FigureEditCommands>()('figure-edit:render', 'render'),
+  figureEditInspect: invocationCommandFor<FigureEditCommands>()('figure-edit:inspect', 'inspect'),
+  figureEditSave: invocationCommandFor<FigureEditCommands>()('figure-edit:save', 'save'),
+  figureEditClose: invocationCommandFor<FigureEditCommands>()('figure-edit:close', 'close'),
 
   sessionOpenRecoveryFolder: electronCommand('sessions:open-recovery-folder', 'openRecoveryFolder'),
   artifactSaveProgress: invocationCommandFor<FileSaveCommands>()(
@@ -1085,6 +1093,14 @@ const dataContentApplicationCommandGroups = Object.freeze([
     dataContentApplicationCommands.pptxDraftGet,
     dataContentApplicationCommands.pptxDraftAccept,
     dataContentApplicationCommands.pptxDraftReject
+  ]),
+  defineApplicationCommandGroup('figure-edit', [
+    dataContentApplicationCommands.figureEditOpen,
+    dataContentApplicationCommands.figureEditApply,
+    dataContentApplicationCommands.figureEditRender,
+    dataContentApplicationCommands.figureEditInspect,
+    dataContentApplicationCommands.figureEditSave,
+    dataContentApplicationCommands.figureEditClose
   ])
 ] as const)
 
@@ -2154,6 +2170,14 @@ const registerDataContentApplicationCommands = (
       'pptx-draft:get': (invocation) => dependencies.pptxDraftCommands.get(invocation),
       'pptx-draft:accept': (invocation) => dependencies.pptxDraftCommands.accept(invocation),
       'pptx-draft:reject': (invocation) => dependencies.pptxDraftCommands.reject(invocation)
+    })
+    scope.registerGroup(dataContentApplicationCommandGroups[13], {
+      'figure-edit:open': (invocation) => dependencies.figureEditCommands.open(invocation),
+      'figure-edit:apply': (invocation) => dependencies.figureEditCommands.apply(invocation),
+      'figure-edit:render': (invocation) => dependencies.figureEditCommands.render(invocation),
+      'figure-edit:inspect': (invocation) => dependencies.figureEditCommands.inspect(invocation),
+      'figure-edit:save': (invocation) => dependencies.figureEditCommands.save(invocation),
+      'figure-edit:close': (invocation) => dependencies.figureEditCommands.close(invocation)
     })
     return scope.complete(() => {
       attachmentDrops.close()

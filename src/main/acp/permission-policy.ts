@@ -404,7 +404,13 @@ const LIBRARY_AUTO_TOOL_IDENTITIES: ReadonlySet<string> = new Set([
   'open-science-literature/locate_pdf_annotation_target',
   'open-science-literature/create_pdf_annotation',
   'open-science-pptx/read_pptx_outline',
-  'open-science-pptx/propose_pptx_operations'
+  'open-science-pptx/propose_pptx_operations',
+  // Figure edits change only the open figure, as one undo step, and save a new version; earlier
+  // versions stay. Outside Auto, apply_figure_operations still asks each time.
+  'open-science-figure/read_figure',
+  'open-science-figure/read_figure_settings',
+  'open-science-figure/apply_figure_operations',
+  'open-science-figure/snapshot_figure'
 ])
 
 export const isSchedulePermissionTool = (identity: string | undefined): boolean =>

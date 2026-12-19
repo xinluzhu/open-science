@@ -194,6 +194,12 @@ const ELECTRON_NATIVE_COMMAND_NAMES = Object.freeze([
   'pptx-draft:get',
   'pptx-draft:accept',
   'pptx-draft:reject',
+  'figure-edit:open',
+  'figure-edit:apply',
+  'figure-edit:render',
+  'figure-edit:inspect',
+  'figure-edit:save',
+  'figure-edit:close',
 
   'sessions:open-recovery-folder',
   'file:save-blob',

@@ -4,15 +4,15 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { createFigureMcpServer, type FigureMcpHandler } from './mcp-server'
 
-const connect = async (handler: FigureMcpHandler): Promise<Client> => {
-  const server = createFigureMcpServer(handler)
+const connect = async (handler: object): Promise<Client> => {
+  const server = createFigureMcpServer(handler as FigureMcpHandler)
   const client = new Client({ name: 'figure-mcp-test', version: '1.0.0' })
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
   return client
 }
 
-const handler = (): FigureMcpHandler & Record<string, ReturnType<typeof vi.fn>> => ({
+const handler = (): { [Name in keyof FigureMcpHandler]: ReturnType<typeof vi.fn> } => ({
   read: vi.fn(async () => ({ revision: 3 })),
   settings: vi.fn(async () => ({ type: 'xy' })),
   apply: vi.fn(async () => {

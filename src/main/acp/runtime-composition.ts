@@ -198,6 +198,7 @@ type AcpRuntimeCompositionOptions = AcpRuntimeArtifacts & {
     'openLatest' | 'openVersion' | 'openUnpublishedVersion'
   >
   pptxAgent?: import('../pptx-edit/agent-handler').PptxAgentHandler
+  figureAgent?: import('../figure-edit/agent-handler').FigureAgentHandler
   onSessionTurnStarted?: (sessionId: string, turnToken: string) => void
   onSessionTurnEnded?: (sessionId: string, turnToken: string) => void
   onSkillImportAttachmentEligible?: (
@@ -302,6 +303,7 @@ const createAcpRuntime = ({
   provenanceRepository,
   managedFileVersions,
   pptxAgent,
+  figureAgent,
   uploadRepository,
   notebookRpcServer,
   wslSetupSessions,
@@ -770,6 +772,7 @@ const createAcpRuntime = ({
         mcpHttpHost,
         wslSetupSessions,
         ...(pptxAgent ? { pptx: { agent: pptxAgent } } : {}),
+        ...(figureAgent ? { figure: { agent: figureAgent } } : {}),
         ...(literatureReader && literatureAttachments && sessionPersistenceCoordinator
           ? {
               literature: {

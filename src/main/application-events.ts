@@ -23,6 +23,7 @@ import type {
 } from '../shared/pdf-annotations'
 import type { PermissionGrantsChangedEvent } from '../shared/permission-grants'
 import type { PptxDraftChangedEvent } from '../shared/pptx-draft'
+import type { FigureEditChangedEvent } from '../shared/figure-edit'
 import type { ProjectFilesChangedEvent } from '../shared/project-files'
 import type {
   ReviewSessionRequest,
@@ -91,6 +92,7 @@ export type ApplicationEventMap = {
   'literature:changed': LiteratureChangedEvent
   'pdf-annotations:changed': PdfAnnotationsChangedEvent
   'pptx-draft:changed': PptxDraftChangedEvent
+  'figure-edit:changed': FigureEditChangedEvent
   'pdf-annotations:import-progress': PdfNativeAnnotationImportProgress
   'tags:changed': TagsChangedEvent
   'memory:changed': MemoryChangedEvent

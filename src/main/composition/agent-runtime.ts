@@ -53,6 +53,7 @@ export async function composeAgentRuntime({
   uploadRepository,
   managedFileVersionService,
   pptxAgent,
+  figureAgent,
   sideChatOwnerRef,
   recordAuxiliaryUsage,
   artifactRepository,
@@ -99,6 +100,7 @@ export async function composeAgentRuntime({
   uploadRepository: ReturnType<typeof createDefaultUploadRepository>
   managedFileVersionService: ManagedFileVersionService
   pptxAgent: import('../pptx-edit/agent-handler').PptxAgentHandler
+  figureAgent: import('../figure-edit/agent-handler').FigureAgentHandler
   sideChatOwnerRef: { current: SideChatRuntimeOwner | undefined }
   recordAuxiliaryUsage: (record: SessionAuxiliaryTurnUsageRecord) => Promise<void>
   artifactRepository: ReturnType<typeof createDefaultArtifactRepository>
@@ -167,6 +169,7 @@ export async function composeAgentRuntime({
       provenanceRepository: artifactProvenanceRepository,
       managedFileVersions: managedFileVersionService,
       pptxAgent,
+      figureAgent,
       uploadRepository,
       notebookRpcServer,
       wslSetupSessions,

@@ -354,6 +354,14 @@ const createDependencies = () => {
       accept: vi.fn(),
       reject: vi.fn()
     },
+    figureEditCommands: {
+      open: vi.fn(),
+      apply: vi.fn(),
+      render: vi.fn(),
+      inspect: vi.fn(),
+      save: vi.fn(),
+      close: vi.fn()
+    },
     fileSaveCommands: {
       'file:artifact-save-progress': vi.fn(),
       'file:cancel-artifact-save': vi.fn(),
@@ -1120,7 +1128,13 @@ describe('Data and content application commands', () => {
         'pptx-edit:close',
         'pptx-draft:get',
         'pptx-draft:accept',
-        'pptx-draft:reject'
+        'pptx-draft:reject',
+        'figure-edit:open',
+        'figure-edit:apply',
+        'figure-edit:render',
+        'figure-edit:inspect',
+        'figure-edit:save',
+        'figure-edit:close'
       ].map((name) => expect.objectContaining({ name }))
     )
   })
@@ -1221,6 +1235,42 @@ describe('Data and content application commands', () => {
         key: 'pptxDraftReject',
         args: [{ identity: { source: 'upload', projectId: 'p', fileId: 'f' }, draftId: 'd' }],
         owner: deps.dependencies.pptxDraftCommands.reject,
+        passInvocation: true
+      },
+      {
+        key: 'figureEditOpen',
+        args: [{ source: 'upload', projectId: 'p', fileId: 'f', versionId: 'v' }],
+        owner: deps.dependencies.figureEditCommands.open,
+        passInvocation: true
+      },
+      {
+        key: 'figureEditApply',
+        args: [{ figureId: 'g', action: { kind: 'undo' } }],
+        owner: deps.dependencies.figureEditCommands.apply,
+        passInvocation: true
+      },
+      {
+        key: 'figureEditRender',
+        args: [{ figureId: 'g' }],
+        owner: deps.dependencies.figureEditCommands.render,
+        passInvocation: true
+      },
+      {
+        key: 'figureEditInspect',
+        args: [{ figureId: 'g', kind: 'outline' }],
+        owner: deps.dependencies.figureEditCommands.inspect,
+        passInvocation: true
+      },
+      {
+        key: 'figureEditSave',
+        args: [{ figureId: 'g', expectedHeadVersionId: 'v', operationId: 'o' }],
+        owner: deps.dependencies.figureEditCommands.save,
+        passInvocation: true
+      },
+      {
+        key: 'figureEditClose',
+        args: ['g'],
+        owner: deps.dependencies.figureEditCommands.close,
         passInvocation: true
       },
       {

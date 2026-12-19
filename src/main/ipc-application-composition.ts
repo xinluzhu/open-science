@@ -368,8 +368,23 @@ export const createApplicationModules = async (
     captureImageGenerationPreviewScope: (request) =>
       notebookBridge.notebookRpcServer.captureImageGenerationPreviewScope(request),
     // Catalog access begins after composition, sharing the application's sole Literature owner.
-    readLiteratureItems: (itemIds) => researchCatalog.literatureCatalog.getMany(itemIds)
+    readLiteratureItems: (itemIds) => researchCatalog.literatureCatalog.getMany(itemIds),
+    onFigureChanged: (event) => {
+      applicationEvents.publish('figure-edit:changed', event)
+      // A saved figure edit, from the editor or the agent, is a new version of a project file.
+      if (event.savedVersionId)
+        applicationEvents.publish('project-files:changed', {
+          projectId: event.identity.projectId,
+          sources: [event.identity.source],
+          kind: 'upsert'
+        })
+    }
   })
+  await modules.add(managedFiles.figureDocuments, (documents) => ({
+    name: 'figure-documents',
+    capability: documents,
+    dispose: () => documents.shutdown()
+  }))
   managedFiles.pptxDrafts.subscribe((event) =>
     applicationEvents.publish('pptx-draft:changed', toPptxDraftChangedEvent(event))
   )

@@ -50,6 +50,7 @@ import {
   HOST_SEND_MESSAGE_TOOL_NAME
 } from '../side-chat/host-message-mcp-server'
 import { PPTX_MCP_SERVER_NAME, type PptxMcpHandler } from '../pptx-edit/mcp-server'
+import { FIGURE_MCP_SERVER_NAME, type FigureMcpHandler } from '../figure-edit/mcp-server'
 import type { AgentMcpHttpHost, ServerKind } from './mcp-http-host'
 import {
   captureShellRuntimeBinding,
@@ -75,6 +76,7 @@ const CURRENT_PRIMARY_CAPABILITIES = [
   'literature-library',
   'literature',
   'pptx',
+  'figure',
   'host-agents',
   'host-skills',
   'host-frames',
@@ -333,6 +335,9 @@ type SessionCapabilityOwnerOptions = {
   }>
   pptx?: Readonly<{
     handlerFor: (appSessionId: string, projectId: string) => PptxMcpHandler
+  }>
+  figure?: Readonly<{
+    handlerFor: (appSessionId: string, projectId: string) => FigureMcpHandler
   }>
   mcpHttpHost?: AgentMcpHttpHost
   schedules?: import('../schedules/mcp').ScheduleMcp
@@ -748,6 +753,18 @@ export class AcpSessionCapabilityOwner {
             this.options.pptx.handlerFor(appSessionId, request.projectId)
           )
         }
+        if (
+          built.descriptor.capabilities.includes('figure') &&
+          routingIds.literature &&
+          routingIds.literature !== appSessionId &&
+          this.options.figure &&
+          this.options.mcpHttpHost
+        ) {
+          this.options.mcpHttpHost.registerFigure(
+            routingIds.literature,
+            this.options.figure.handlerFor(appSessionId, request.projectId)
+          )
+        }
         if (request.setupSessionToken && preparedSetupSessionId !== appSessionId) {
           throw new Error('WSL setup Session capability was not prepared.')
         }
@@ -780,6 +797,7 @@ export class AcpSessionCapabilityOwner {
             library: routingIds.literature,
             schedule: routingIds.literature,
             pptx: routingIds.literature,
+            figure: routingIds.literature,
             skills: skillRuntimeRoutingId
           }
           for (const kind of Object.keys(receiptRoutes) as ServerKind[]) {
@@ -997,6 +1015,10 @@ export class AcpSessionCapabilityOwner {
       policyAllowsSessionCapability(request.policy, 'pptx') &&
       Boolean(this.options.pptx) &&
       Boolean(this.options.mcpHttpHost)
+    const figureAllowed =
+      policyAllowsSessionCapability(request.policy, 'figure') &&
+      Boolean(this.options.figure) &&
+      Boolean(this.options.mcpHttpHost)
     const literatureHandler =
       literatureAllowed && this.options.literature
         ? this.options.literature.handlerFor(request.routingIds.literature, request.projectId)
@@ -1134,6 +1156,23 @@ export class AcpSessionCapabilityOwner {
         headers: [{ name: 'authorization', value: `Bearer ${token}` }]
       })
     }
+    if (
+      figureAllowed &&
+      this.options.figure &&
+      this.options.mcpHttpHost &&
+      this.canPublishHttpRoute(request)
+    ) {
+      const host = this.options.mcpHttpHost
+      const { token } = await host.ensureStarted()
+      const routingId = request.routingIds.literature
+      host.registerFigure(routingId, this.options.figure.handlerFor(routingId, request.projectId))
+      servers.push({
+        type: 'http',
+        name: FIGURE_MCP_SERVER_NAME,
+        url: host.urlFor('figure', routingId),
+        headers: [{ name: 'authorization', value: `Bearer ${token}` }]
+      })
+    }
     const modelFacingServers = servers.map((server) => {
       const name = (server as { name?: unknown }).name
       if (typeof name !== 'string') return server
@@ -1162,6 +1201,7 @@ export class AcpSessionCapabilityOwner {
       capabilities.push('literature-library')
     }
     if (canonicalMcpServerNames.includes(PPTX_MCP_SERVER_NAME)) capabilities.push('pptx')
+    if (canonicalMcpServerNames.includes(FIGURE_MCP_SERVER_NAME)) capabilities.push('figure')
     if (canonicalMcpServerNames.includes(HOST_MESSAGE_MCP_SERVER_NAME)) {
       capabilities.push('host-message')
     }
@@ -1246,6 +1286,7 @@ export class AcpSessionCapabilityOwner {
             : false,
           skillImport: capabilities.includes('skill-import'),
           pptx: capabilities.includes('pptx'),
+          figure: capabilities.includes('figure'),
           literature: literatureAllowed
             ? {
                 elements: Boolean(literatureHandler?.elements),
@@ -1264,7 +1305,8 @@ export class AcpSessionCapabilityOwner {
           namespaceFor(SKILL_IMPORT_MCP_SERVER_NAME),
           namespaceFor(LITERATURE_LIBRARY_MCP_SERVER_NAME),
           namespaceFor(LITERATURE_MCP_SERVER_NAME),
-          namespaceFor(PPTX_MCP_SERVER_NAME)
+          namespaceFor(PPTX_MCP_SERVER_NAME),
+          namespaceFor(FIGURE_MCP_SERVER_NAME)
         ]
       : []
 
@@ -1370,6 +1412,12 @@ export class AcpSessionCapabilityOwner {
         this.options.mcpHttpHost.registerPptx(
           routingId,
           this.options.pptx.handlerFor(appSessionId, projectId)
+        )
+      }
+      if (descriptor.capabilities.includes('figure') && this.options.figure) {
+        this.options.mcpHttpHost.registerFigure(
+          routingId,
+          this.options.figure.handlerFor(appSessionId, projectId)
         )
       }
     } catch (error) {
@@ -1647,6 +1695,7 @@ export class AcpSessionCapabilityOwner {
     if (descriptor.capabilities.includes('literature-library'))
       ownedServers.add(LITERATURE_LIBRARY_MCP_SERVER_NAME)
     if (descriptor.capabilities.includes('pptx')) ownedServers.add(PPTX_MCP_SERVER_NAME)
+    if (descriptor.capabilities.includes('figure')) ownedServers.add(FIGURE_MCP_SERVER_NAME)
     for (const identity of appMcpToolIdentities()) {
       const slash = identity.indexOf('/')
       if (slash > 0 && ownedServers.has(identity.slice(0, slash))) allowed.add(identity)

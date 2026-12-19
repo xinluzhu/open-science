@@ -52,6 +52,19 @@ import {
   PROPOSE_PPTX_OPERATIONS_DESCRIPTION,
   READ_PPTX_OUTLINE_DESCRIPTION
 } from '../pptx-edit/mcp-server'
+import {
+  applyFigureOperationsInput,
+  readFigureInput,
+  readFigureSettingsInput,
+  snapshotFigureInput
+} from '../figure-edit/agent-tools'
+import {
+  APPLY_FIGURE_OPERATIONS_DESCRIPTION,
+  FIGURE_MCP_SERVER_NAME,
+  READ_FIGURE_DESCRIPTION,
+  READ_FIGURE_SETTINGS_DESCRIPTION,
+  SNAPSHOT_FIGURE_DESCRIPTION
+} from '../figure-edit/mcp-server'
 
 const jsonSchema = (schema: z.ZodType): ResponsesNamespacedTool['parameters'] =>
   z.toJSONSchema(schema, { target: 'draft-7' }) as ResponsesNamespacedTool['parameters']
@@ -277,6 +290,23 @@ const PPTX_TOOLS: ResponsesNamespacedTool[] = [
   )
 ]
 
+const FIGURE_TOOLS: ResponsesNamespacedTool[] = [
+  tool(FIGURE_MCP_SERVER_NAME, 'read_figure', READ_FIGURE_DESCRIPTION, readFigureInput),
+  tool(
+    FIGURE_MCP_SERVER_NAME,
+    'read_figure_settings',
+    READ_FIGURE_SETTINGS_DESCRIPTION,
+    readFigureSettingsInput
+  ),
+  tool(
+    FIGURE_MCP_SERVER_NAME,
+    'apply_figure_operations',
+    APPLY_FIGURE_OPERATIONS_DESCRIPTION,
+    applyFigureOperationsInput
+  ),
+  tool(FIGURE_MCP_SERVER_NAME, 'snapshot_figure', SNAPSHOT_FIGURE_DESCRIPTION, snapshotFigureInput)
+]
+
 const ARTIFACT_TOOLS: ResponsesNamespacedTool[] = [
   tool(
     ARTIFACT_MCP_SERVER_NAME,
@@ -312,6 +342,7 @@ export const createCodexBridgeMcpTools = (options: {
   literature?: boolean | { elements?: boolean; annotations?: boolean }
   artifacts?: boolean
   pptx?: boolean
+  figure?: boolean
   images?: boolean
   imagePresetId?: string
 }): ResponsesNamespacedTool[] => {
@@ -328,6 +359,7 @@ export const createCodexBridgeMcpTools = (options: {
       : []),
     ...(options.artifacts ? ARTIFACT_TOOLS : []),
     ...(options.pptx ? PPTX_TOOLS : []),
+    ...(options.figure ? FIGURE_TOOLS : []),
     ...(options.images
       ? Object.entries(imageMcpToolDefinitions(options.imagePresetId)).map(
           ([name, definition]) => ({

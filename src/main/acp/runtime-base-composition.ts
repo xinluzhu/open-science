@@ -244,6 +244,23 @@ const composeAcpRuntimeBaseOwners = (options: AcpRuntimeOptions) => {
           })
         }
       : undefined,
+    figure: options.figure
+      ? {
+          handlerFor: (appSessionId, projectId) => {
+            const context = (signal: AbortSignal) => ({
+              projectId,
+              sessionId: appSessionId,
+              signal
+            })
+            return {
+              read: (input, signal) => options.figure!.agent.read(context(signal), input),
+              settings: (input, signal) => options.figure!.agent.settings(context(signal), input),
+              apply: (input, signal) => options.figure!.agent.apply(context(signal), input),
+              snapshot: (input, signal) => options.figure!.agent.snapshot(context(signal), input)
+            }
+          }
+        }
+      : undefined,
     literature: options.literature
       ? {
           isEnabled: options.literature.isEnabled,

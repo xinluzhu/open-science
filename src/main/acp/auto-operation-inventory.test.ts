@@ -39,6 +39,12 @@ const registrations: Record<
   // PPTX tools never save: propose only stages a draft that the user must accept in the preview.
   "pptx-edit/mcp-server.ts:'read_pptx_outline'": 'allow_once',
   "pptx-edit/mcp-server.ts:'propose_pptx_operations'": 'allow_once',
+  // Figure tools act only on a figure of this session. An edit changes the open figure as one undo
+  // step and saves a new version; earlier versions are kept.
+  "figure-edit/mcp-server.ts:'read_figure'": 'allow_once',
+  "figure-edit/mcp-server.ts:'read_figure_settings'": 'allow_once',
+  "figure-edit/mcp-server.ts:'apply_figure_operations'": 'allow_once',
+  "figure-edit/mcp-server.ts:'snapshot_figure'": 'allow_once',
   'notebook/mcp-server.ts:definition.name': 'operations',
   'reviewer/mcp-server.ts:REVIEWER_MCP_TOOLS.readTurn': 'legacy',
   'reviewer/mcp-server.ts:REVIEWER_MCP_TOOLS.queryExecutionLog': 'legacy',
@@ -197,6 +203,10 @@ describe('Auto operation completeness against real tool registrations', () => {
         // originating conversation, and unattended mutations are limited to the task's own trigger.
         'schedules/mcp.ts': '4c7322e66195808835ae282899a90c51777f79cf0ccf07ee7cdb6d2607b63f52',
 
+        // Reviewed: figure tools resolve only this session's figures; apply_figure_operations needs the
+        // revision the agent read, applies one undoable batch and saves a new version.
+        'figure-edit/mcp-server.ts':
+          '36491c4feac3478353a573be834adc77b1bedda4d28de8e9de193010f74cb1a1',
         // Reviewed: propose_pptx_operations only stages a draft; saving needs a user accept in the preview.
         'pptx-edit/mcp-server.ts':
           '3bd949c59a19ad322a31d9c3274600e5d4c46023ffe5190115952c8029bda4bb',

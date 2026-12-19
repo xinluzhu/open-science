@@ -615,6 +615,7 @@ export const WEB_EVENT_CHANNELS = {
   'compute.onApprovalRequest': 'compute:approval-request',
   'compute.onApprovalSettled': 'compute:approval-settled',
   'compute.onJobUpdated': 'compute:job-updated',
+  'figureEdit.onChanged': 'figure-edit:changed',
   'literature.onChanged': 'literature:changed',
   'memory.onChanged': 'memory:changed',
   'notebook.onAvailable': 'notebook:available',

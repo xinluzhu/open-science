@@ -33,6 +33,12 @@ import { PackageLiteratureReader } from '../session-package/literature-reader'
 import { createDefaultSessionRepository } from '../session-persistence/ipc'
 import { SettingsService } from '../settings/service'
 import { resolveConfigRoot, resolveDataRoot } from '../storage-root'
+import { runtimeRoot } from '@aipoch/environment'
+import type { FigureEditChangedEvent } from '../../shared/figure-edit'
+import { FigureAgentHandler } from '../figure-edit/agent-handler'
+import { FigureDocuments, FigureEditError, type FigureEngine } from '../figure-edit/documents'
+import { FigureEngineProcess } from '../figure-edit/engine-process'
+import { locateFigureEngine } from '../figure-edit/engine-runtime'
 import { ContentRepository } from '../storage/content-repository'
 
 export function composeManagedFiles({
@@ -48,7 +54,8 @@ export function composeManagedFiles({
   openCaseAttachment,
   isSceneVideoFile,
   captureImageGenerationPreviewScope,
-  readLiteratureItems
+  readLiteratureItems,
+  onFigureChanged
 }: {
   grantedRootsRepositoryRef: { current?: GrantedLocalRootsRepository }
   shutdownNotebooksBeforePolicyChange: (
@@ -63,6 +70,7 @@ export function composeManagedFiles({
   openCaseAttachment?: import('../managed-preview-resources').ManagedPreviewResourcesOptions['openCaseAttachment']
   getNotebookInputRegistry: () => NotebookInputRegistry
   isSceneVideoFile: (file: LocalPreviewFile) => Promise<boolean>
+  onFigureChanged?: (event: FigureEditChangedEvent) => void
   captureImageGenerationPreviewScope?: (request: {
     projectId: string
     sessionId: string
@@ -100,6 +108,8 @@ export function composeManagedFiles({
   pptxDrafts: PptxDraftStore
   pptxAgent: PptxAgentHandler
   pptxDraftReview: PptxDraftReview
+  figureDocuments: FigureDocuments
+  figureAgent: FigureAgentHandler
 } {
   // Share one repository and registry so runtime artifact claims and renderer finalization meet.
   const artifactRepository = createDefaultArtifactRepository()
@@ -192,6 +202,25 @@ export function composeManagedFiles({
   const pptxDrafts = new PptxDraftStore()
   const pptxAgent = new PptxAgentHandler(managedFileVersionService, pptxDrafts)
   const pptxDraftReview = new PptxDraftReview(managedFileVersionService, pptxDrafts)
+  // Figures (.vsz) are edited by a Veusz engine process from the managed veusz-engine environment.
+  const startFigureEngine = (): FigureEngine => {
+    const location = locateFigureEngine(runtimeRoot(resolveDataRoot()))
+    if (!location.available) {
+      throw new FigureEditError(
+        'ENGINE_UNAVAILABLE',
+        location.reason === 'environment-missing'
+          ? 'The figure engine environment veusz-engine is not installed.'
+          : 'The figure engine is missing from this installation.'
+      )
+    }
+    return new FigureEngineProcess(location.launch)
+  }
+  const figureDocuments = new FigureDocuments({
+    service: managedFileVersionService,
+    startEngine: startFigureEngine,
+    ...(onFigureChanged ? { onChanged: onFigureChanged } : {})
+  })
+  const figureAgent = new FigureAgentHandler(managedFileVersionService, figureDocuments)
   // One registry owns short-lived capability URLs for both managed artifact repositories.
   const previewResources = new ManagedPreviewResources({
     isSceneVideoFile,
@@ -274,6 +303,8 @@ export function composeManagedFiles({
     pptxEditSessions,
     pptxDrafts,
     pptxAgent,
-    pptxDraftReview
+    pptxDraftReview,
+    figureDocuments,
+    figureAgent
   }
 }

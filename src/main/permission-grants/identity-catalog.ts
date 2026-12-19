@@ -53,7 +53,11 @@ const PRE_REGISTERED_PERMISSION_IDENTITIES: Readonly<
     'mcp:open-science-literature/locate_pdf_annotation_target',
     'mcp:open-science-literature/create_pdf_annotation',
     'mcp:open-science-pptx/read_pptx_outline',
-    'mcp:open-science-pptx/propose_pptx_operations'
+    'mcp:open-science-pptx/propose_pptx_operations',
+    'mcp:open-science-figure/read_figure',
+    'mcp:open-science-figure/read_figure_settings',
+    'mcp:open-science-figure/apply_figure_operations',
+    'mcp:open-science-figure/snapshot_figure'
   ],
   execution: ['exec:local/python', 'exec:local/bash'],
   file_operation: [

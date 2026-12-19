@@ -37,6 +37,7 @@ import { TaskNotificationService } from '../notifications/task-notifications'
 import { broadcastToRenderers } from '../renderer-broadcast'
 import { LIFECYCLE_CHANNELS } from '../../shared/lifecycle-events'
 import { createPptxEditCommands } from '../pptx-edit/application-commands'
+import { createFigureEditCommands } from '../figure-edit/application-commands'
 import { createPptxDraftCommands } from '../pptx-edit/draft-commands'
 import { linkPdfContextWithCapability } from '../session-persistence/pdf-context-link-workflow'
 import { SETTINGS_INSTALL_LOG_CHANNEL } from '../settings/ipc'
@@ -332,6 +333,10 @@ export function composeCommandDependencies({
             kind: 'upsert'
           })
         }
+      }),
+      figureEditCommands: createFigureEditCommands({
+        documents: managedFiles.figureDocuments,
+        withDataRootWrite
       }),
       pptxDraftCommands: createPptxDraftCommands({
         drafts: managedFiles.pptxDrafts,
