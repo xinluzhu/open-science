@@ -158,7 +158,11 @@ class FigureEngineProcess {
         run()
       }
       const fail = (message: string): void =>
-        settle(() => reject(new FigureEngineError('engine_unavailable', message)))
+        settle(() => {
+          // The engine's own error output says why it could not start; keep it in the main log.
+          console.warn(`[figure-edit] ${message}`, this.stderrTail.slice(-1500))
+          reject(new FigureEngineError('engine_unavailable', message))
+        })
       const timer = setTimeout(() => {
         fail('The figure engine did not start in time.')
         this.kill()

@@ -206,6 +206,9 @@ export function composeManagedFiles({
   const startFigureEngine = (): FigureEngine => {
     const location = locateFigureEngine(runtimeRoot(resolveDataRoot()))
     if (!location.available) {
+      console.warn(
+        `[figure-edit] figure engine not available (${location.reason}): ${location.python}`
+      )
       throw new FigureEditError(
         'ENGINE_UNAVAILABLE',
         location.reason === 'environment-missing'

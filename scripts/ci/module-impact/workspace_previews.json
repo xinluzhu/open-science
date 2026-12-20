@@ -336,7 +336,8 @@
     "src/renderer/src/pages/workspace/previews/figure-edit-geometry.ts",
     "src/renderer/src/pages/workspace/previews/figure-edit-geometry.test.ts",
     "src/renderer/src/pages/workspace/previews/use-figure-edit-session.ts",
-    "src/renderer/src/pages/workspace/previews/renderers/FigurePreview.tsx"
+    "src/renderer/src/pages/workspace/previews/renderers/FigurePreview.tsx",
+    "src/renderer/src/pages/workspace/previews/renderers/FigurePreview.test.tsx"
   ],
   "interfacePaths": [
     "src/renderer/src/pages/workspace/previews/PreviewFallback.tsx",
@@ -487,7 +488,8 @@
       "src/renderer/src/pages/workspace/previews/renderers/pdf-printed-url-hit.test.ts",
       "src/renderer/src/lib/package-attachments/package-introduction-document.test.ts",
       "src/renderer/src/pages/workspace/previews/FigureEditSurface.test.tsx",
-      "src/renderer/src/pages/workspace/previews/figure-edit-geometry.test.ts"
+      "src/renderer/src/pages/workspace/previews/figure-edit-geometry.test.ts",
+      "src/renderer/src/pages/workspace/previews/renderers/FigurePreview.test.tsx"
     ],
     "contract": [
       "src/main/host-layer-dependencies.architecture.test.ts",

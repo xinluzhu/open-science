@@ -39,7 +39,14 @@ const FigurePreviewRenderer = (props: PreviewFileRendererProps): React.JSX.Eleme
       .then((result) =>
         settle(
           result.ok
-            ? { headVersionId: result.value.headVersionId, canEdit: result.value.canEdit }
+            ? {
+                headVersionId: result.value.headVersionId,
+                // canEdit covers plain-text editing only, so a .vsz always reports false; like the
+                // PPTX editor, only a read-only project or a deleted file stops figure editing.
+                canEdit:
+                  result.value.unavailableReason !== 'PROJECT_NOT_WRITABLE' &&
+                  result.value.unavailableReason !== 'FILE_DELETED'
+              }
             : null
         )
       )
