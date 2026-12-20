@@ -26,6 +26,8 @@ export type PreviewFileFormat =
   | 'word'
   | 'spreadsheet'
   | 'presentation'
+  // A Veusz figure (.vsz), edited in the figure editor.
+  | 'figure'
   | 'unknown'
 
 // Distinguishes generated artifacts from user uploads, notebook inputs, and local ("This computer")

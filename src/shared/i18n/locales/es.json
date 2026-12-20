@@ -10025,6 +10025,24 @@
     "{{count}} synced team styles cannot be used in Open-Science_many": "{{count}} estilos del equipo sincronizados no se pueden usar en Open-Science",
     "{{count}} synced team styles cannot be used in Open-Science_other": "{{count}} estilos del equipo sincronizados no se pueden usar en Open-Science",
     "Only independent CSL 1.0 styles with citation and bibliography sections are supported (dependent CSL styles are not supported): {{styles}}": "Solo se admiten estilos CSL 1.0 independientes con secciones de citas y bibliografía (no se admiten estilos CSL dependientes): {{styles}}",
-    "Personal reading status, rating, personal notes, and Open-Science PDF annotations are excluded. Original PDF files are uploaded unchanged, including any annotations embedded inside the file.": "El estado de lectura personal, la valoración, las notas personales y las anotaciones de PDF de Open-Science se excluyen. Los archivos PDF originales se suben sin cambios, incluidas las anotaciones incrustadas en el archivo."
+    "Personal reading status, rating, personal notes, and Open-Science PDF annotations are excluded. Original PDF files are uploaded unchanged, including any annotations embedded inside the file.": "El estado de lectura personal, la valoración, las notas personales y las anotaciones de PDF de Open-Science se excluyen. Los archivos PDF originales se suben sin cambios, incluidas las anotaciones incrustadas en el archivo.",
+    "Element settings": "Configuración del elemento",
+    "Figure editor": "Editor de figuras",
+    "Figure preview": "Vista previa de la figura",
+    "Filter settings": "Filtrar configuración",
+    "Fit to width": "Ajustar al ancho",
+    "No settings match.": "Ninguna configuración coincide.",
+    "Page {{page}} of {{total}}": "Página {{page}} de {{total}}",
+    "Saved by the agent": "Guardado por el agente",
+    "Select an element in the figure to edit it.": "Seleccione un elemento de la figura para editarlo.",
+    "The change could not be applied.": "No se pudo aplicar el cambio.",
+    "The figure changed. Try again.": "La figura ha cambiado. Inténtelo de nuevo.",
+    "The figure engine could not start. Check that the veusz-engine environment is installed.": "No se pudo iniciar el motor de figuras. Compruebe que el entorno veusz-engine está instalado.",
+    "The figure engine stopped. Reopen the figure to continue.": "El motor de figuras se detuvo. Vuelva a abrir la figura para continuar.",
+    "The figure file could not be read.": "No se pudo leer el archivo de la figura.",
+    "This figure file contains commands that are not allowed, so it was not opened.": "Este archivo de figura contiene comandos no permitidos, por lo que no se abrió.",
+    "This file has a newer version. Your changes are still open here.": "Este archivo tiene una versión más reciente. Sus cambios siguen abiertos aquí.",
+    "Too many figures are open. Close one and try again.": "Hay demasiadas figuras abiertas. Cierre una e inténtelo de nuevo.",
+    "Unsaved changes": "Cambios sin guardar"
   }
 }

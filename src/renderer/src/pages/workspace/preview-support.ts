@@ -47,6 +47,7 @@ const PREVIEW_SUPPORTED_EXTENSIONS: Record<string, PreviewFileFormat> = {
   xls: 'spreadsheet',
   xlsx: 'spreadsheet',
   pptx: 'presentation',
+  vsz: 'figure',
   conf: 'text',
   config: 'text',
   ini: 'text',
@@ -189,7 +190,8 @@ export const getPreviewThumbnailReadEncoding = (format: PreviewFileFormat): 'utf
     format === 'fasta' ||
     format === 'html' ||
     format === 'pdb' ||
-    format === 'molecule'
+    format === 'molecule' ||
+    format === 'figure'
   ) {
     return 'utf8'
   }

@@ -9627,6 +9627,24 @@
     "Magazine article": "雜誌文章",
     "{{count}} synced team styles cannot be used in Open-Science_other": "{{count}} 個已同步的團隊樣式無法在 Open-Science 中使用",
     "Only independent CSL 1.0 styles with citation and bibliography sections are supported (dependent CSL styles are not supported): {{styles}}": "僅支援同時包含引文與參考文獻區段的獨立 CSL 1.0 樣式（尚不支援相依型 CSL 樣式）：{{styles}}",
-    "Personal reading status, rating, personal notes, and Open-Science PDF annotations are excluded. Original PDF files are uploaded unchanged, including any annotations embedded inside the file.": "個人閱讀狀態、評分、個人筆記與 Open-Science PDF 註解會自動排除。原始 PDF 檔案會按原樣上傳，包含檔案內部原本嵌入的任何註解。"
+    "Personal reading status, rating, personal notes, and Open-Science PDF annotations are excluded. Original PDF files are uploaded unchanged, including any annotations embedded inside the file.": "個人閱讀狀態、評分、個人筆記與 Open-Science PDF 註解會自動排除。原始 PDF 檔案會按原樣上傳，包含檔案內部原本嵌入的任何註解。",
+    "Element settings": "元素設定",
+    "Figure editor": "圖編輯器",
+    "Figure preview": "圖預覽",
+    "Filter settings": "篩選設定",
+    "Fit to width": "符合寬度",
+    "No settings match.": "沒有相符的設定。",
+    "Page {{page}} of {{total}}": "第 {{page}} 頁，共 {{total}} 頁",
+    "Saved by the agent": "已由智能體儲存",
+    "Select an element in the figure to edit it.": "在圖中選取一個元素即可編輯。",
+    "The change could not be applied.": "無法套用此變更。",
+    "The figure changed. Try again.": "圖已變更，請再試一次。",
+    "The figure engine could not start. Check that the veusz-engine environment is installed.": "圖引擎無法啟動。請檢查 veusz-engine 環境是否已安裝。",
+    "The figure engine stopped. Reopen the figure to continue.": "圖引擎已停止。請重新開啟此圖以繼續。",
+    "The figure file could not be read.": "無法讀取此圖檔案。",
+    "This figure file contains commands that are not allowed, so it was not opened.": "此圖檔案包含不允許的指令，因此未開啟。",
+    "This file has a newer version. Your changes are still open here.": "此檔案已有較新的版本。你的變更仍在此處開啟。",
+    "Too many figures are open. Close one and try again.": "開啟的圖過多。請關閉一個後再試一次。",
+    "Unsaved changes": "有未儲存的變更"
   }
 }

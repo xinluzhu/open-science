@@ -39,6 +39,7 @@ export type LiteraturePreviewFormat =
   | 'word'
   | 'spreadsheet'
   | 'presentation'
+  | 'figure'
   | 'unknown'
 
 export type LiteratureProject = Project

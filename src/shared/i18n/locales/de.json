@@ -9822,6 +9822,24 @@
     "{{count}} synced team styles cannot be used in Open-Science_one": "{{count}} synchronisierter Team-Stil kann in Open-Science nicht verwendet werden",
     "{{count}} synced team styles cannot be used in Open-Science_other": "{{count}} synchronisierte Team-Stile können in Open-Science nicht verwendet werden",
     "Only independent CSL 1.0 styles with citation and bibliography sections are supported (dependent CSL styles are not supported): {{styles}}": "Es werden nur unabhängige CSL-1.0-Stile mit Abschnitten für Zitate und Literaturverzeichnis unterstützt (abhängige CSL-Stile werden nicht unterstützt): {{styles}}",
-    "Personal reading status, rating, personal notes, and Open-Science PDF annotations are excluded. Original PDF files are uploaded unchanged, including any annotations embedded inside the file.": "Persönlicher Lesestatus, Bewertung, persönliche Notizen und Open-Science-PDF-Anmerkungen werden ausgeschlossen. Original-PDF-Dateien werden unverändert hochgeladen, einschließlich aller in der Datei eingebetteten Anmerkungen."
+    "Personal reading status, rating, personal notes, and Open-Science PDF annotations are excluded. Original PDF files are uploaded unchanged, including any annotations embedded inside the file.": "Persönlicher Lesestatus, Bewertung, persönliche Notizen und Open-Science-PDF-Anmerkungen werden ausgeschlossen. Original-PDF-Dateien werden unverändert hochgeladen, einschließlich aller in der Datei eingebetteten Anmerkungen.",
+    "Element settings": "Elementeinstellungen",
+    "Figure editor": "Abbildungseditor",
+    "Figure preview": "Abbildungsvorschau",
+    "Filter settings": "Einstellungen filtern",
+    "Fit to width": "An Breite anpassen",
+    "No settings match.": "Keine passenden Einstellungen.",
+    "Page {{page}} of {{total}}": "Seite {{page}} von {{total}}",
+    "Saved by the agent": "Vom Agent gespeichert",
+    "Select an element in the figure to edit it.": "Wählen Sie ein Element in der Abbildung aus, um es zu bearbeiten.",
+    "The change could not be applied.": "Die Änderung konnte nicht übernommen werden.",
+    "The figure changed. Try again.": "Die Abbildung wurde geändert. Versuchen Sie es erneut.",
+    "The figure engine could not start. Check that the veusz-engine environment is installed.": "Die Abbildungs-Engine konnte nicht gestartet werden. Prüfen Sie, ob die Umgebung veusz-engine installiert ist.",
+    "The figure engine stopped. Reopen the figure to continue.": "Die Abbildungs-Engine wurde beendet. Öffnen Sie die Abbildung erneut, um fortzufahren.",
+    "The figure file could not be read.": "Die Abbildungsdatei konnte nicht gelesen werden.",
+    "This figure file contains commands that are not allowed, so it was not opened.": "Diese Abbildungsdatei enthält nicht zulässige Befehle und wurde daher nicht geöffnet.",
+    "This file has a newer version. Your changes are still open here.": "Diese Datei hat eine neuere Version. Ihre Änderungen sind hier weiterhin geöffnet.",
+    "Too many figures are open. Close one and try again.": "Es sind zu viele Abbildungen geöffnet. Schließen Sie eine und versuchen Sie es erneut.",
+    "Unsaved changes": "Nicht gespeicherte Änderungen"
   }
 }

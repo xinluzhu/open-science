@@ -9627,6 +9627,24 @@
     "Magazine article": "雑誌記事",
     "{{count}} synced team styles cannot be used in Open-Science_other": "同期済みのチームスタイル {{count}} 件は Open-Science で使用できません",
     "Only independent CSL 1.0 styles with citation and bibliography sections are supported (dependent CSL styles are not supported): {{styles}}": "引用と参考文献の両方のセクションを含む独立した CSL 1.0 スタイルのみ対応しています（従属 CSL スタイルには非対応）：{{styles}}",
-    "Personal reading status, rating, personal notes, and Open-Science PDF annotations are excluded. Original PDF files are uploaded unchanged, including any annotations embedded inside the file.": "個人の閲覧状態、評価、個人メモ、および Open-Science の PDF 注釈は自動的に除外されます。元の PDF ファイルは変更されずにアップロードされるため、ファイル自体に埋め込まれた注釈はそのまま含まれます。"
+    "Personal reading status, rating, personal notes, and Open-Science PDF annotations are excluded. Original PDF files are uploaded unchanged, including any annotations embedded inside the file.": "個人の閲覧状態、評価、個人メモ、および Open-Science の PDF 注釈は自動的に除外されます。元の PDF ファイルは変更されずにアップロードされるため、ファイル自体に埋め込まれた注釈はそのまま含まれます。",
+    "Element settings": "要素の設定",
+    "Figure editor": "図エディター",
+    "Figure preview": "図のプレビュー",
+    "Filter settings": "設定を絞り込む",
+    "Fit to width": "幅に合わせる",
+    "No settings match.": "一致する設定はありません。",
+    "Page {{page}} of {{total}}": "{{page}} / {{total}} ページ",
+    "Saved by the agent": "エージェントが保存しました",
+    "Select an element in the figure to edit it.": "編集するには、図の要素を選択してください。",
+    "The change could not be applied.": "変更を適用できませんでした。",
+    "The figure changed. Try again.": "図が変更されました。もう一度お試しください。",
+    "The figure engine could not start. Check that the veusz-engine environment is installed.": "図エンジンを起動できませんでした。veusz-engine 環境がインストールされているか確認してください。",
+    "The figure engine stopped. Reopen the figure to continue.": "図エンジンが停止しました。続行するには図を開き直してください。",
+    "The figure file could not be read.": "図のファイルを読み込めませんでした。",
+    "This figure file contains commands that are not allowed, so it was not opened.": "この図のファイルには許可されていないコマンドが含まれているため、開きませんでした。",
+    "This file has a newer version. Your changes are still open here.": "このファイルには新しいバージョンがあります。変更内容はここで開いたままです。",
+    "Too many figures are open. Close one and try again.": "開いている図が多すぎます。1 つ閉じてからもう一度お試しください。",
+    "Unsaved changes": "未保存の変更"
   }
 }

@@ -28,6 +28,11 @@ const PptxAnnotatedPreviewRenderer = lazy(() =>
     default: PptxAnnotatedPreviewRenderer
   }))
 )
+const FigurePreviewRenderer = lazy(() =>
+  import('./renderers/FigurePreview').then(({ FigurePreviewRenderer }) => ({
+    default: FigurePreviewRenderer
+  }))
+)
 const PdfPreviewRenderer = lazy(() =>
   import('./renderers/PdfPreview').then(({ PdfPreviewRenderer }) => ({
     default: PdfPreviewRenderer
@@ -134,6 +139,8 @@ export const renderPreviewFile = ({
       return <PdbPreviewRenderer item={item} />
     case 'molecule':
       return <MoleculePreviewRenderer {...props} />
+    case 'figure':
+      return <FigurePreviewRenderer {...props} />
     case 'text':
       return <TextPreviewRenderer {...props} />
     case 'tiff':
