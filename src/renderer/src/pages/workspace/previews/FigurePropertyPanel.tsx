@@ -72,21 +72,23 @@ const SettingField = ({
           id={id}
           size="sm"
           checked={setting.value === true}
-          disabled={disabled || setting.reference}
+          disabled={disabled}
           onCheckedChange={(checked) => onChange({ path: setting.path, value: checked })}
         />
       </div>
     )
   }
+  const listed = setting.closedChoice && setting.choices ? setting.choices.map(String) : undefined
+  // A drop-down needs the current value among non-empty choices; otherwise keep the text field.
   const choices =
-    setting.type === 'Choice' && setting.choices ? setting.choices.map(String) : undefined
+    listed && !listed.includes('') && listed.includes(setting.text) ? listed : undefined
   if (choices) {
     return (
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] items-center gap-2">
         {label}
         <Select
           value={setting.text}
-          disabled={disabled || setting.reference}
+          disabled={disabled}
           onValueChange={(text) => onChange({ path: setting.path, text })}
         >
           <SelectTrigger id={id} className="h-7 w-full min-w-0 text-xs">
@@ -111,7 +113,7 @@ const SettingField = ({
         key={setting.text}
         id={id}
         defaultValue={setting.text}
-        disabled={disabled || setting.reference}
+        disabled={disabled}
         className="h-7 text-xs"
         spellCheck={false}
         onKeyDown={(event) => {

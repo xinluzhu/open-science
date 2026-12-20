@@ -54,8 +54,12 @@ export type FigureSettingEntry = {
   descr: string
   text: string
   value: unknown
+  // True while the setting still follows its default (Veusz calls this a reference); it can still
+  // be edited, which replaces the default with a value.
   reference: boolean
   choices?: unknown[]
+  // True when only the listed choices are allowed.
+  closedChoice?: boolean
 }
 
 export type FigureSettingGroup = {

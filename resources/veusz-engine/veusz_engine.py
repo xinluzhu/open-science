@@ -76,6 +76,7 @@ class Engine:
         from veusz.document import operations, painthelper, svg_export
         from veusz import utils
         self.document_mod = document
+        self.setting_mod = setting
         self.operations = operations
         self.painthelper = painthelper
         self.svg_export = svg_export
@@ -221,6 +222,9 @@ class Engine:
                 choices = getattr(s, "vallist", None)
                 if choices:
                     entry["choices"] = _jsonable(list(choices))
+                    # Choice and its subclasses take only listed values; ChoiceOrMore (colours,
+                    # sizes) also takes free text.
+                    entry["closed_choice"] = isinstance(s, self.setting_mod.Choice)
                 items.append(entry)
             groups = []
             for g in settings.getSettingsList():

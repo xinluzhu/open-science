@@ -133,6 +133,9 @@ class EngineTest(unittest.TestCase):
         self.assertEqual(w["text"], "2.2pt")
         steps = next(x for x in pl["settings"] if x["path"] == "PlotLine/steps")
         self.assertIn("left", steps["choices"])
+        self.assertTrue(steps["closed_choice"])
+        color = next(x for x in pl["settings"] if x["path"] == "PlotLine/color")
+        self.assertFalse(color.get("closed_choice", False))
 
     def test_render_svg_and_boxes(self):
         self.c.ok("new", page_mm=[120, 70])

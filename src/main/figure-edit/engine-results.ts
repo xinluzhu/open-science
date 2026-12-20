@@ -107,7 +107,8 @@ const toSettingEntry = (raw: unknown): FigureSettingEntry => {
     text: asString(value.text),
     value: value.value ?? null,
     reference: value.reference === true,
-    ...(Array.isArray(value.choices) ? { choices: value.choices } : {})
+    ...(Array.isArray(value.choices) ? { choices: value.choices } : {}),
+    ...(value.closed_choice === true ? { closedChoice: true } : {})
   }
 }
 
