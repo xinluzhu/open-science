@@ -10,6 +10,7 @@ import type {
 import type { ManagedFileIdentity } from '../../../../../shared/managed-file-versions'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import {
@@ -402,86 +403,99 @@ const FigureEditSurface = ({
           onDismiss={session.clearFailure}
         />
       )}
-      <div className="flex min-h-0 flex-1">
-        <div ref={canvasRef} className="min-w-0 flex-1 overflow-auto bg-muted/50 p-4">
-          {view && pageMm && svgUrl ? (
-            <div
-              data-testid="figure-page"
-              className={cn('relative mx-auto bg-white shadow-sm', !readOnly && 'cursor-default')}
-              style={{ width: pageMm[0] * pxPerMm, height: pageMm[1] * pxPerMm }}
-              onClick={onPageClick}
-            >
-              <img
-                src={svgUrl}
-                alt={t('Figure preview')}
-                draggable={false}
-                className="pointer-events-none block size-full select-none"
-              />
-              {shownBox && (
-                <div
-                  aria-hidden="true"
-                  data-testid="figure-selection"
-                  className={cn(
-                    'absolute border-2 border-dashed border-primary',
-                    dragKinds.includes('move') ? 'cursor-move' : 'pointer-events-none'
-                  )}
-                  style={toPx(shownBox)}
-                  onPointerDown={
-                    selectedBox && dragKinds.includes('move')
-                      ? (event) => startDrag(event, 'move', selectedBox)
-                      : undefined
-                  }
-                  onPointerMove={moveDrag}
-                  onPointerUp={endDrag}
-                  onClick={(event) => event.stopPropagation()}
-                >
-                  {selectedBox &&
-                    (['left', 'right', 'top', 'bottom'] as const)
-                      .filter((edge) => dragKinds.includes(edge))
-                      .map((edge) => (
-                        <span
-                          key={edge}
-                          data-testid={`figure-edge-${edge}`}
-                          className={cn(
-                            'pointer-events-auto absolute rounded-full bg-primary',
-                            edge === 'left' &&
-                              '-left-1 top-1/2 h-6 w-1.5 -translate-y-1/2 cursor-ew-resize',
-                            edge === 'right' &&
-                              '-right-1 top-1/2 h-6 w-1.5 -translate-y-1/2 cursor-ew-resize',
-                            edge === 'top' &&
-                              '-top-1 left-1/2 h-1.5 w-6 -translate-x-1/2 cursor-ns-resize',
-                            edge === 'bottom' &&
-                              '-bottom-1 left-1/2 h-1.5 w-6 -translate-x-1/2 cursor-ns-resize'
-                          )}
-                          onPointerDown={(event) => startDrag(event, edge, selectedBox)}
-                          onPointerMove={moveDrag}
-                          onPointerUp={endDrag}
-                        />
-                      ))}
-                </div>
-              )}
-            </div>
-          ) : (
-            !failure && (
-              <p role="status" className="p-4 text-sm text-muted-foreground">
-                {t('Loading…')}
-              </p>
-            )
-          )}
-        </div>
+      <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1">
+        <ResizablePanel id="figure-canvas" minSize="200px" className="min-h-0">
+          <div ref={canvasRef} className="h-full min-w-0 overflow-auto bg-muted/50 p-4">
+            {view && pageMm && svgUrl ? (
+              <div
+                data-testid="figure-page"
+                className={cn('relative mx-auto bg-white shadow-sm', !readOnly && 'cursor-default')}
+                style={{ width: pageMm[0] * pxPerMm, height: pageMm[1] * pxPerMm }}
+                onClick={onPageClick}
+              >
+                <img
+                  src={svgUrl}
+                  alt={t('Figure preview')}
+                  draggable={false}
+                  className="pointer-events-none block size-full select-none"
+                />
+                {shownBox && (
+                  <div
+                    aria-hidden="true"
+                    data-testid="figure-selection"
+                    className={cn(
+                      'absolute border-2 border-dashed border-primary',
+                      dragKinds.includes('move') ? 'cursor-move' : 'pointer-events-none'
+                    )}
+                    style={toPx(shownBox)}
+                    onPointerDown={
+                      selectedBox && dragKinds.includes('move')
+                        ? (event) => startDrag(event, 'move', selectedBox)
+                        : undefined
+                    }
+                    onPointerMove={moveDrag}
+                    onPointerUp={endDrag}
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    {selectedBox &&
+                      (['left', 'right', 'top', 'bottom'] as const)
+                        .filter((edge) => dragKinds.includes(edge))
+                        .map((edge) => (
+                          <span
+                            key={edge}
+                            data-testid={`figure-edge-${edge}`}
+                            className={cn(
+                              'pointer-events-auto absolute rounded-full bg-primary',
+                              edge === 'left' &&
+                                '-left-1 top-1/2 h-6 w-1.5 -translate-y-1/2 cursor-ew-resize',
+                              edge === 'right' &&
+                                '-right-1 top-1/2 h-6 w-1.5 -translate-y-1/2 cursor-ew-resize',
+                              edge === 'top' &&
+                                '-top-1 left-1/2 h-1.5 w-6 -translate-x-1/2 cursor-ns-resize',
+                              edge === 'bottom' &&
+                                '-bottom-1 left-1/2 h-1.5 w-6 -translate-x-1/2 cursor-ns-resize'
+                            )}
+                            onPointerDown={(event) => startDrag(event, edge, selectedBox)}
+                            onPointerMove={moveDrag}
+                            onPointerUp={endDrag}
+                          />
+                        ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              !failure && (
+                <p role="status" className="p-4 text-sm text-muted-foreground">
+                  {t('Loading…')}
+                </p>
+              )
+            )}
+          </div>
+        </ResizablePanel>
         {!readOnly && view && (
-          <aside
-            aria-label={t('Element settings')}
-            className="flex w-72 shrink-0 flex-col border-l border-border/20"
-          >
-            <FigurePropertyPanel
-              schema={activeSchema}
-              disabled={busy}
-              onChange={onPropertyChange}
+          <>
+            <ResizableHandle
+              aria-label={t('Resize right panel')}
+              className="border-l border-border/20"
             />
-          </aside>
+            <ResizablePanel
+              id="figure-settings"
+              defaultSize="288px"
+              minSize="200px"
+              maxSize="70%"
+              className="min-h-0"
+            >
+              <aside aria-label={t('Element settings')} className="flex h-full min-w-0 flex-col">
+                <FigurePropertyPanel
+                  schema={activeSchema}
+                  disabled={busy}
+                  onChange={onPropertyChange}
+                />
+              </aside>
+            </ResizablePanel>
+          </>
         )}
-      </div>
+      </ResizablePanelGroup>
     </div>
   )
 }

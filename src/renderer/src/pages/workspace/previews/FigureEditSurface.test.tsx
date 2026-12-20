@@ -163,6 +163,7 @@ describe('FigureEditSurface', () => {
     expect((screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement).disabled).toBe(true)
     expect((screen.getByRole('button', { name: 'Undo' }) as HTMLButtonElement).disabled).toBe(true)
     expect(screen.getByText('Select an element in the figure to edit it.')).toBeTruthy()
+    expect(screen.getByRole('separator', { name: 'Resize right panel' })).toBeTruthy()
   })
 
   it('selects the element under the pointer and lists its settings', async () => {
