@@ -27,7 +27,10 @@ const item = {
 const inspectResult = (value: Record<string, unknown>): ReturnType<typeof vi.fn> =>
   vi.fn(async () => ({ ok: true, value: { headVersionId: 'v2', canEdit: false, ...value } }))
 
-const renderPreview = (extra: Record<string, unknown> = {}, readOnly = false) =>
+const renderPreview = (
+  extra: Record<string, unknown> = {},
+  readOnly = false
+): ReturnType<typeof render> =>
   render(<FigurePreviewRenderer {...({ item: { ...item, ...extra }, readOnly } as never)} />)
 
 beforeEach(() => surface.mockClear())
